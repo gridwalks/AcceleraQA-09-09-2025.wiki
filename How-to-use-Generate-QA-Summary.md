@@ -1,4 +1,4 @@
-How to use Generate QA Summary
+# # # How to use Generate QA Summary
 Open the RAG Configuration screen and locate the embedded SummaryRequestPanel, which provides document selection, mode controls, retrieval filters, an editable content area, and an output dashboard in one place.
 
 Pick a source document from the dropdown; the panel downloads it through ragService, decodes the payload into text, and surfaces any extraction warnings so you know whether further cleanup is required.
@@ -9,7 +9,8 @@ Review or edit the document text in the textarea—handy for quick tweaks before
 
 When the request returns, inspect the guarded output: the markdown-style summary, citation list with page/section anchors, latency and coverage metrics, guardrail verdicts, and step-by-step diagnostics. You can copy the summary to the clipboard or reset the state to start over.
 
-What happens under the hood
+# What happens under the hood
+
 Clicking Generate summary calls requestSummary from useSummaryPipeline, which validates the document, normalizes mode/query/filter inputs, merges telemetry metadata, and invokes the summaryPipelineService client.
 
 The service assembles the payload (including deterministic document IDs and chunking preferences), attaches the user's auth token and ID, and POSTs to the Netlify summary-pipeline function.
